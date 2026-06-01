@@ -14,10 +14,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Slip elements
   const slipId = document.getElementById('slipId');
   const slipName = document.getElementById('slipName');
-  const slipAgeGender = document.getElementById('slipAgeGender');
+  const slipAge = document.getElementById('slipAge');
+  const slipGender = document.getElementById('slipGender');
   const slipFather = document.getElementById('slipFather');
   const slipContact = document.getElementById('slipContact');
+  const slipSignature = document.getElementById('slipSignature');
   const slipPhoto = document.getElementById('slipPhoto');
+  const slipNoPhoto = document.getElementById('slipNoPhoto');
 
   // Maximum photo file size: 5MB
   const MAX_FILE_SIZE = 5 * 1024 * 1024;
@@ -233,16 +236,19 @@ document.addEventListener('DOMContentLoaded', () => {
   function showSuccessModal(data) {
     slipId.textContent = data._id ? data._id.substring(data._id.length - 8).toUpperCase() : 'N/A';
     slipName.textContent = data.name;
-    slipAgeGender.textContent = `${data.age} / ${data.gender}`;
+    slipAge.textContent = `${data.age} Years`;
+    slipGender.textContent = data.gender;
     slipFather.textContent = data.fatherName;
     slipContact.textContent = data.contactNumber;
+    slipSignature.textContent = data.parentSignature || '';
 
     if (data.photoUrl) {
       slipPhoto.src = data.photoUrl;
       slipPhoto.classList.remove('hidden');
+      slipNoPhoto.classList.add('hidden');
     } else {
-      // Fallback to emblem if no photo was uploaded
-      slipPhoto.src = 'images/emblem.png';
+      slipPhoto.classList.add('hidden');
+      slipNoPhoto.classList.remove('hidden');
     }
 
     successModal.classList.remove('hidden');
