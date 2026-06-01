@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gurmat Camp 2026 - Admin Panel</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a2240;
+      --orange: #ff6f00;
+      --gold: #d4af37;
+      --white: #ffffff;
+      --bg: #f4f7f9;
+      --gray-light: #edf2f7;
+      --gray-dark: #4a5568;
+      --text: #2d3748;
+      --red: #e53e3e;
+      --green: #38a169;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header styling */
+    .admin-header {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-logo {
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+
+    .btn-logout {
+      background-color: transparent;
+      color: var(--white);
+      border: 1.5px solid var(--white);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.3s;
+    }
+
+    .btn-logout:hover {
+      background-color: var(--white);
+      color: var(--navy);
+    }
+
+    /* Main layouts */
+    .content-area {
+      flex-grow: 1;
+      padding: 40px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Login Container */
+    .login-container {
+      margin: auto;
+      background-color: var(--white);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      border: 1px solid var(--gray-light);
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .login-logo {
+      font-size: 2.5rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .login-container h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .login-container p {
+      font-size: 0.85rem;
+      color: var(--gray-dark);
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--gray-light);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--navy);
+    }
+
+    .btn-login {
+      width: 100%;
+      background-color: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 10px rgba(10,34,64,0.15);
+      margin-top: 10px;
+    }
+
+    .btn-login:hover {
+      background-color: var(--orange);
+      box-shadow: 0 4px 10px rgba(255,111,0,0.25);
+    }
+
+    .login-error {
+      color: var(--red);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 15px;
+      min-height: 20px;
+    }
+
+    /* Dashboard Container */
+    .dashboard-container {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .stat-card {
+      background-color: var(--white);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      border-left: 5px solid var(--navy);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-card:nth-child(2) { border-left-color: var(--orange); }
+    .stat-card:nth-child(3) { border-left-color: var(--gold); }
+    .stat-card:nth-child(4) { border-left-color: var(--green); }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gray-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex-grow: 1;
+      max-width: 400px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 20px;
+      border: 1.5px solid var(--gray-light);
+      border-radius: 30px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      transition: all 0.3s;
+    }
+
+    .search-input:focus {
+      border-color: var(--navy);
+      box-shadow: 0 4px 10px rgba(10,34,64,0.05);
+    }
+
+    .btn-export {
+      background-color: var(--green);
+      color: var(--white);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 2px 6px rgba(56,161,105,0.2);
+    }
+
+    .btn-export:hover {
+      background-color: #2f855a;
+    }
+
+    /* Pretty Table Styling */
+    .table-container {
+      background-color: var(--white);
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+      overflow-x: auto;
+      border: 1px solid var(--gray-light);
+    }
+
+    .reg-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    .reg-table th {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 16px 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .reg-table th:first-child { border-top-left-radius: 8px; }
+    .reg-table th:last-child { border-top-right-radius: 8px; }
+
+    .reg-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--gray-light);
+      vertical-align: middle;
+    }
+
+    .reg-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .reg-table tr:hover {
+      background-color: rgba(10,34,64,0.01);
+    }
+
+    /* User details styling inside table */
+    .user-primary {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+
+    .user-secondary {
+      font-size: 0.75rem;
+      color: var(--gray-dark);
+      margin-top: 4px;
+    }
+
+    /* Profile picture on the right side of the table rows */
+    .profile-photo-cell {
+      text-align: center;
+      width: 90px;
+    }
+
+    .table-avatar {
+      width: 50px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--navy);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .table-avatar:hover {
+      transform: scale(2.2);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+      z-index: 10;
+      position: relative;
+    }
+
+    /* Delete Button */
+    .btn-delete {
+      background-color: transparent;
+      color: var(--red);
+      border: 1.5px solid var(--red);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.75rem;
+      transition: all 0.3s;
+    }
+
+    .btn-delete:hover {
+      background-color: var(--red);
+      color: var(--white);
+    }
+
+    .empty-state {
+      padding: 40px;
+      text-align: center;
+      color: var(--gray-dark);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ADMIN HEADER -->
+  <header class="admin-header hidden" id="adminHeader">
+    <div class="header-title">
+      <span class="header-logo">☬</span>
+      <span>Summer Gurmat Camp 2026 Admin Dashboard</span>
+    </div>
+    <button class="btn-logout" id="logoutBtn">Logout</button>
+  </header>
+
+  <!-- CONTENT CONTAINER -->
+  <div class="content-area">
+
+    <!-- LOGIN PANEL -->
+    <div class="login-container" id="loginPanel">
+      <div class="login-logo">☬</div>
+      <h1>Admin Portal</h1>
+      <p>Please log in using your camp administrative credentials.</p>
+      
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" required placeholder="Enter Admin Username">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required placeholder="Enter Admin Password">
+        </div>
+        <button type="submit" class="btn-login">LOG IN</button>
+      </form>
+      <div class="login-error" id="loginError"></div>
+    </div>
+
+    <!-- DASHBOARD VIEW -->
+    <div class="dashboard-container hidden" id="dashboardPanel">
+      
+      <!-- Stats summary cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Registrations</span>
+          <span class="stat-value" id="statTotal">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Male Registrants</span>
+          <span class="stat-value" id="statMale">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Female Registrants</span>
+          <span class="stat-value" id="statFemale">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Average Age</span>
+          <span class="stat-value" id="statAvgAge">0</span>
+        </div>
+      </div>
+
+      <!-- Search & Export Control bar -->
+      <div class="controls-bar">
+        <div class="search-box">
+          <input type="text" class="search-input" id="searchInput" placeholder="Search by Camper Name or Father's Name...">
+        </div>
+        <button class="btn-export" id="exportBtn">Export to CSV</button>
+      </div>
+
+      <!-- Registration Data Table -->
+      <div class="table-container">
+        <table class="reg-table" id="regTable">
+          <thead>
+            <tr>
+              <th style="width: 50px">S.No</th>
+              <th>Camper Name</th>
+              <th>Demographics</th>
+              <th>Address</th>
+              <th>Parents Details</th>
+              <th>Contact Numbers</th>
+              <th>Signature</th>
+              <th class="profile-photo-cell">Profile Photo</th>
+              <th style="width: 90px">Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Dynamic list generated in JS -->
+          </tbody>
+        </table>
+        <div class="empty-state hidden" id="emptyState">No registrations found.</div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const loginForm = document.getElementById('loginForm');
+      const usernameInput = document.getElementById('username');
+      const passwordInput = document.getElementById('password');
+      const loginError = document.getElementById('loginError');
+
+      const loginPanel = document.getElementById('loginPanel');
+      const dashboardPanel = document.getElementById('dashboardPanel');
+      const adminHeader = document.getElementById('adminHeader');
+      const logoutBtn = document.getElementById('logoutBtn');
+      
+      const searchInput = document.getElementById('searchInput');
+      const exportBtn = document.getElementById('exportBtn');
+      const tableBody = document.getElementById('tableBody');
+      const emptyState = document.getElementById('emptyState');
+
+      // Stats counters
+      const statTotal = document.getElementById('statTotal');
+      const statMale = document.getElementById('statMale');
+      const statFemale = document.getElementById('statFemale');
+      const statAvgAge = document.getElementById('statAvgAge');
+
+      let registrations = [];
+
+      // Check session storage for cached login
+      const cachedUsername = sessionStorage.getItem('admin_user');
+      const cachedPassword = sessionStorage.getItem('admin_pass');
+      
+      if (cachedUsername && cachedPassword) {
+        attemptFetchData(cachedUsername, cachedPassword);
+      }
+
+      // Handle Admin Login Form Submit
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        loginError.textContent = '';
+        const user = usernameInput.value.trim();
+        const pass = passwordInput.value.trim();
+
+        attemptFetchData(user, pass);
+      });
+
+      // Attempt to authenticate and fetch registration data
+      async function attemptFetchData(user, pass) {
+        try {
+          const response = await fetch('/api/admin/data', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: user, password: pass })
+          });
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            // Save valid credentials to session
+            sessionStorage.setItem('admin_user', user);
+            sessionStorage.setItem('admin_pass', pass);
+            
+            registrations = result.data;
+            
+            // Switch layouts
+            loginPanel.classList.add('hidden');
+            adminHeader.classList.remove('hidden');
+            dashboardPanel.classList.remove('hidden');
+            
+            renderDashboard();
+          } else {
+            loginError.textContent = result.message || 'Login failed. Invalid admin credentials.';
+            sessionStorage.removeItem('admin_user');
+            sessionStorage.removeItem('admin_pass');
+          }
+        } catch (error) {
+          console.error(error);
+          loginError.textContent = 'Server connectivity error. Ensure MongoDB & Express are active.';
+        }
+      }
+
+      // Render dashboard contents (stats + table)
+      function renderDashboard() {
+        // 1. Calculate Stats
+        const total = registrations.length;
+        statTotal.textContent = total;
+
+        const males = registrations.filter(r => r.gender === 'Male').length;
+        statMale.textContent = males;
+
+        const females = registrations.filter(r => r.gender === 'Female').length;
+        statFemale.textContent = females;
+
+        if (total > 0) {
+          const sumAge = registrations.reduce((sum, r) => sum + r.age, 0);
+          statAvgAge.textContent = (sumAge / total).toFixed(1) + ' Yrs';
+        } else {
+          statAvgAge.textContent = '0 Yrs';
+        }
+
+        // 2. Render Table
+        renderTable(registrations);
+      }
+
+      // Render specific data array in table
+      function renderTable(dataList) {
+        tableBody.innerHTML = '';
+        
+        if (dataList.length === 0) {
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        
+        emptyState.classList.add('hidden');
+
+        dataList.forEach((reg, index) => {
+          const tr = document.createElement('tr');
+          
+          // Photo preview
+          const photoUrl = reg.photoUrl ? reg.photoUrl : 'images/emblem.png';
+
+          tr.innerHTML = `
+            <td><strong>${index + 1}</strong></td>
+            <td>
+              <div class="user-primary">${escapeHtml(reg.name)}</div>
+              <div class="user-secondary">ID: ${reg._id.substring(reg._id.length - 8).toUpperCase()}</div>
+            </td>
+            <td>
+              <div class="user-primary">${reg.age} Yrs</div>
+              <div class="user-secondary">${reg.gender}</div>
+            </td>
+            <td><div class="user-secondary" style="max-width: 200px; white-space: normal">${escapeHtml(reg.address)}</div></td>
+            <td>
+              <div><span class="user-secondary">Father:</span> <strong>${escapeHtml(reg.fatherName)}</strong></div>
+              <div style="margin-top: 4px"><span class="user-secondary">Mother:</span> <strong>${escapeHtml(reg.motherName)}</strong></div>
+            </td>
+            <td>
+              <div><span class="user-secondary">Phone:</span> <strong>${escapeHtml(reg.contactNumber)}</strong></div>
+              ${reg.emergencyContact ? `<div style="margin-top: 4px"><span class="user-secondary">Emergency:</span> <strong>${escapeHtml(reg.emergencyContact)}</strong></div>` : ''}
+            </td>
+            <td><div class="user-secondary" style="font-style: italic">/ ${escapeHtml(reg.parentSignature)} /</div></td>
+            <td class="profile-photo-cell">
+              <img src="${photoUrl}" alt="Camper Profile" class="table-avatar">
+            </td>
+            <td>
+              <button class="btn-delete" data-id="${reg._id}">Delete</button>
+            </td>
+          `;
+
+          // Attach delete handler
+          const deleteBtn = tr.querySelector('.btn-delete');
+          deleteBtn.addEventListener('click', () => deleteCamper(reg._id, reg.name));
+
+          tableBody.appendChild(tr);
+        });
+      }
+
+      // Delete Camper Handler
+      async function deleteCamper(id, name) {
+        if (!confirm(`Are you sure you want to permanently delete the registration for ${name}?`)) {
+          return;
+        }
+
+        const user = sessionStorage.getItem('admin_user');
+        const pass = sessionStorage.getItem('admin_pass');
+
+        try {
+          const response = await fetch(`/api/admin/delete/${id}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: user, password: pass })
+          });
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            // Remove from local list
+            registrations = registrations.filter(r => r._id !== id);
+            renderDashboard();
+            alert('Camper deleted successfully.');
+          } else {
+            alert(result.message || 'Deletion failed.');
+          }
+        } catch (error) {
+          console.error(error);
+          alert('Error communicating with server.');
+        }
+      }
+
+      // Live search input filtering
+      searchInput.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase().trim();
+        
+        if (!query) {
+          renderTable(registrations);
+          return;
+        }
+
+        const filtered = registrations.filter(reg => 
+          reg.name.toLowerCase().includes(query) || 
+          reg.fatherName.toLowerCase().includes(query) ||
+          reg.contactNumber.includes(query)
+        );
+
+        renderTable(filtered);
+      });
+
+      // CSV Export functionality
+      exportBtn.addEventListener('click', () => {
+        if (registrations.length === 0) {
+          alert('No registration data available to export.');
+          return;
+        }
+
+        let csvContent = 'data:text/csv;charset=utf-8,';
+        csvContent += 'S.No,Registration ID,Camper Name,Age,Gender,Address,Father Name,Mother Name,Contact Number,Emergency Contact,Parent Signature,Photo URL,Date Registered\n';
+
+        registrations.forEach((reg, index) => {
+          const row = [
+            index + 1,
+            reg._id,
+            `"${reg.name.replace(/"/g, '""')}"`,
+            reg.age,
+            reg.gender,
+            `"${reg.address.replace(/"/g, '""')}"`,
+            `"${reg.fatherName.replace(/"/g, '""')}"`,
+            `"${reg.motherName.replace(/"/g, '""')}"`,
+            reg.contactNumber,
+            reg.emergencyContact || 'N/A',
+            `"${reg.parentSignature.replace(/"/g, '""')}"`,
+            reg.photoUrl || 'No Photo',
+            reg.createdAt
+          ].join(',');
+          csvContent += row + '\n';
+        });
+
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement('a');
+        link.setAttribute('href', encodedUri);
+        link.setAttribute('download', 'Summer_Gurmat_Camp_Registrations_2026.csv');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+
+      // Handle Logout
+      logoutBtn.addEventListener('click', () => {
+        sessionStorage.removeItem('admin_user');
+        sessionStorage.removeItem('admin_pass');
+        
+        adminHeader.classList.add('hidden');
+        dashboardPanel.classList.add('hidden');
+        loginPanel.classList.remove('hidden');
+        
+        usernameInput.value = '';
+        passwordInput.value = '';
+      });
+
+      // Safe HTML escaping helper
+      function escapeHtml(str) {
+        if (!str) return '';
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+    });
+  </script>
+</body>
+</html>

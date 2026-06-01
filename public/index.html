@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summer Gurmat Camp 2026 - Registration Form</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Register online for the Summer Gurmat Camp 2026 organized by AKJ Dehradun. Learn, grow, serve, and inspire in faith and values.">
+  <meta name="keywords" content="Gurmat Camp, AKJ Dehradun, Sikh Camp, registration form, Sikhi, Seva, Simran">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Silhouette Background Element -->
+  <div class="sky-background"></div>
+  <div class="gurdwara-watermark"></div>
+
+  <div class="container">
+    
+    <!-- HEADER SECTION -->
+    <header class="app-header">
+      <!-- Left Flag -->
+      <div class="header-flag">
+        <img src="images/flag.png" alt="Nishan Sahib Flag" class="flag-img">
+      </div>
+
+      <!-- Center Title Info -->
+      <div class="header-center">
+        <div class="presents-badge">
+          <span class="badge-khanda">☬</span> AKJ DEHRADUN PRESENTS <span class="badge-khanda">☬</span>
+        </div>
+        <h1 class="main-title">
+          <span class="title-summer-gurmat">SUMMER GURMAT</span>
+          <span class="title-camp">CAMP 2026</span>
+        </h1>
+        <div class="form-banner">
+          <div class="banner-diamond left"></div>
+          <span class="banner-text">REGISTRATION FORM</span>
+          <div class="banner-diamond right"></div>
+        </div>
+        <div class="tagline-row">
+          <span class="tag-word">Learn</span>
+          <span class="tag-dot">•</span>
+          <span class="tag-word">Grow</span>
+          <span class="tag-dot">•</span>
+          <span class="tag-word">Serve</span>
+          <span class="tag-dot">•</span>
+          <span class="tag-word">Inspire</span>
+        </div>
+        <p class="sub-tagline">A Journey of Faith, Knowledge & Values</p>
+      </div>
+
+      <!-- Right Emblem -->
+      <div class="header-emblem">
+        <img src="images/emblem.png" alt="AKJ Emblem" class="emblem-img">
+      </div>
+    </header>
+
+    <!-- FORM BOX -->
+    <main class="form-card">
+      <form id="registrationForm" novalidate>
+        
+        <!-- Form Top Part: Grid separating Inputs and Photo -->
+        <div class="form-top-row">
+          
+          <!-- Left side input fields -->
+          <div class="fields-left">
+            <!-- Row 1: Name, Age, Gender -->
+            <div class="row-triple">
+              <div class="form-group name-group">
+                <label for="name">Name: <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required placeholder="Enter Full Name">
+                <span class="error-msg" id="nameError"></span>
+              </div>
+              
+              <div class="form-group age-group">
+                <label for="age">Age: <span class="required">*</span></label>
+                <select id="age" name="age" required>
+                  <option value="" disabled selected>Select</option>
+                  <!-- Dynamically populated from 4 to 30 in JS -->
+                </select>
+                <span class="error-msg" id="ageError"></span>
+              </div>
+              
+              <div class="form-group gender-group">
+                <label for="gender">Gender: <span class="required">*</span></label>
+                <select id="gender" name="gender" required>
+                  <option value="" disabled selected>Select</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="error-msg" id="genderError"></span>
+              </div>
+            </div>
+
+            <!-- Row 2: Address -->
+            <div class="form-group address-group">
+              <label for="address">Address: <span class="required">*</span></label>
+              <input type="text" id="address" name="address" required placeholder="Enter Residential Address">
+              <span class="error-msg" id="addressError"></span>
+            </div>
+          </div>
+
+          <!-- Right side Passport Size Photo -->
+          <div class="photo-right">
+            <div class="photo-upload-container" id="photoDropZone">
+              <input type="file" id="photo" name="photo" accept="image/*" class="photo-input">
+              <div class="upload-placeholder" id="uploadPlaceholder">
+                <svg class="camera-icon" viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M4,4H7L9,2H15L17,4H20A2,2 0 0,1 22,6V18A2,2 0 0,1 20,20H4A2,2 0 0,1 2,18V6A2,2 0 0,1 4,4M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9Z" />
+                </svg>
+                <span class="upload-title">Passport</span>
+                <span class="upload-title">Size</span>
+                <span class="upload-title">Photo</span>
+                <span class="upload-subtitle">(Optional)</span>
+              </div>
+              <img id="photoPreview" src="" alt="Preview" class="preview-img hidden">
+              <button type="button" class="remove-photo-btn hidden" id="removePhotoBtn">&times;</button>
+            </div>
+            <span class="error-msg text-center" id="photoError"></span>
+          </div>
+
+        </div>
+
+        <!-- Form Bottom Part: Full width rows -->
+        <div class="form-bottom-rows">
+          <!-- Row 3: Father's Name, Mother's Name -->
+          <div class="row-double">
+            <div class="form-group">
+              <label for="fatherName">Father's Name: <span class="required">*</span></label>
+              <input type="text" id="fatherName" name="fatherName" required placeholder="Enter Father's Name">
+              <span class="error-msg" id="fatherNameError"></span>
+            </div>
+            
+            <div class="form-group">
+              <label for="motherName">Mother's Name: <span class="required">*</span></label>
+              <input type="text" id="motherName" name="motherName" required placeholder="Enter Mother's Name">
+              <span class="error-msg" id="motherNameError"></span>
+            </div>
+          </div>
+
+          <!-- Row 4: Contact Number, Parent's Signature -->
+          <div class="row-double">
+            <div class="form-group">
+              <label for="contactNumber">Contact Number: <span class="required">*</span></label>
+              <input type="tel" id="contactNumber" name="contactNumber" required placeholder="Enter Mobile Number">
+              <span class="error-msg" id="contactNumberError"></span>
+            </div>
+            
+            <div class="form-group">
+              <label for="parentSignature">Parent's Signature: <span class="required">*</span></label>
+              <input type="text" id="parentSignature" name="parentSignature" required placeholder="Type Parent/Guardian Name as Signature">
+              <span class="error-msg" id="parentSignatureError"></span>
+            </div>
+          </div>
+
+          <!-- Row 5: Emergency Contact (Optional) -->
+          <div class="row-single">
+            <div class="form-group emergency-group">
+              <label for="emergencyContact">Emergency Contact Number: <span class="optional-label">(Optional)</span></label>
+              <input type="tel" id="emergencyContact" name="emergencyContact" placeholder="Enter Alternate Mobile Number">
+              <span class="error-msg" id="emergencyContactError"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Note Section -->
+        <div class="medical-note-banner">
+          <div class="note-icon-box">
+            <!-- First Aid Briefcase SVG -->
+            <svg class="firstaid-icon" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M19,6H16V3A1,1 0 0,0 15,2H9A1,1 0 0,0 8,3V6H5A2,2 0 0,0 3,8V20A2,2 0 0,0 5,22H19A2,2 0 0,0 21,20V8A2,2 0 0,0 19,6M10,4H14V6H10V4M15,15H13V17H11V15H9V13H11V11H13V13H15V15Z" />
+            </svg>
+          </div>
+          <p class="note-text"><strong>Note:</strong> In case of any medical condition or allergy, please inform the organizers.</p>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="submit-container">
+          <button type="submit" id="submitBtn" class="btn-submit">
+            <span class="btn-text">SUBMIT REGISTRATION</span>
+            <div class="loader hidden" id="submitLoader"></div>
+          </button>
+        </div>
+
+      </form>
+    </main>
+
+    <!-- INFO CARDS GRID -->
+    <section class="info-grid">
+      <!-- Venue -->
+      <div class="info-card">
+        <div class="info-icon-circle blue-circle">
+          <svg class="info-svg" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z" />
+          </svg>
+        </div>
+        <div class="info-card-content">
+          <h3>VENUE</h3>
+          <p>At Gurdwara Nanaksar Thath,<br>5 Chander Road, Dalanwala,<br>Dehradun.</p>
+        </div>
+      </div>
+
+      <!-- Dates -->
+      <div class="info-card">
+        <div class="info-icon-circle orange-circle">
+          <svg class="info-svg" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H17V1M11,10H7V14H11V10M17,10H13V14H17V10Z" />
+          </svg>
+        </div>
+        <div class="info-card-content">
+          <h3>DATES</h3>
+          <p>From<br><strong>13th June to<br>20th June 2026</strong></p>
+        </div>
+      </div>
+
+      <!-- Timings -->
+      <div class="info-card">
+        <div class="info-icon-circle blue-circle">
+          <svg class="info-svg" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
+          </svg>
+        </div>
+        <div class="info-card-content">
+          <h3>TIMINGS</h3>
+          <p><strong>3:00 pm to<br>9:00 pm</strong></p>
+        </div>
+      </div>
+
+      <!-- Age Limit -->
+      <div class="info-card">
+        <div class="info-icon-circle orange-circle">
+          <svg class="info-svg" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M16 17V19H2V17S2 13 9 13 16 17 16 17M12.5 7.5A3.5 3.5 0 1 0 9 11A3.5 3.5 0 0 0 12.5 7.5M15.94 13A5.27 5.27 0 0 1 18 17V19H22V17S22 13.37 15.94 13M15 7.5A3 3 0 0 0 15 4.5A5.89 5.89 0 0 0 14 4.59A3.5 3.5 0 1 1 14 10.41A5.89 5.89 0 0 0 15 10.5A3 3 0 0 0 15 7.5Z" />
+          </svg>
+        </div>
+        <div class="info-card-content">
+          <h3>AGE LIMIT</h3>
+          <p><strong>4 to 30<br>Years</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTIONS BANNER -->
+    <section class="instructions-banner">
+      <div class="instructions-left">
+        <div class="inst-header">
+          <svg class="clipboard-icon" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M19,3H14.82C14.4,1.84 13.3,1 12,1C10.7,1 9.6,1.84 9.18,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M12,3A1,1 0 0,1 13,4A1,1 0 0,1 12,5A1,1 0 0,1 11,4A1,1 0 0,1 12,3M14,17H7V15H14V17M17,13H7V11H17V13M17,9H7V7H17V9Z" />
+          </svg>
+          <h2>INSTRUCTIONS</h2>
+        </div>
+        <ul class="inst-list">
+          <li>Age limit: 4 to 30 Years</li>
+          <li>Submit this form by 10<sup>th</sup> June 2026</li>
+        </ul>
+      </div>
+
+      <div class="instructions-divider"></div>
+
+      <div class="instructions-right">
+        <p class="tagline-gurmat">Let's spend this summer in <br><span class="cursive-text">Sikhi, Seva & Simran.</span></p>
+        <span class="gold-khanda">☬</span>
+      </div>
+    </section>
+
+    <!-- CONTACT BAR -->
+    <section class="contact-section">
+      <div class="contact-badge">CONTACT US</div>
+      <div class="contact-phone">
+        <svg class="phone-icon" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+        </svg>
+        <span>7017773924</span>
+      </div>
+      <div class="contact-divider"></div>
+      <div class="contact-phone">
+        <svg class="phone-icon" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+        </svg>
+        <span>7060050630</span>
+      </div>
+    </section>
+
+    <!-- FOOTER BANNERS -->
+    <footer class="app-footer">
+      <div class="footer-decoration left">☬</div>
+      <p class="footer-text">JOIN US FOR AN ENRICHING GURMAT EXPERIENCE THIS SUMMER!</p>
+      <div class="footer-decoration right">☬</div>
+    </footer>
+
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div id="successModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="success-icon-circle">✓</div>
+        <h2>Registration Successful!</h2>
+      </div>
+      <div class="modal-body" id="modalSlip">
+        <p class="success-intro">Thank you for registering for the <strong>Summer Gurmat Camp 2026</strong>. Here is your registration slip:</p>
+        <div class="slip-card">
+          <div class="slip-header">
+            <h3>SUMMER GURMAT CAMP 2026</h3>
+            <p>Registration Slip</p>
+          </div>
+          <div class="slip-details">
+            <div class="slip-avatar" id="slipAvatarContainer">
+              <img id="slipPhoto" src="images/emblem.png" alt="Camper Photo" class="slip-img">
+            </div>
+            <div class="slip-info">
+              <p><strong>Registration ID:</strong> <span id="slipId">--</span></p>
+              <p><strong>Name:</strong> <span id="slipName">--</span></p>
+              <p><strong>Age / Gender:</strong> <span id="slipAgeGender">--</span></p>
+              <p><strong>Father's Name:</strong> <span id="slipFather">--</span></p>
+              <p><strong>Contact Number:</strong> <span id="slipContact">--</span></p>
+              <p><strong>Dates:</strong> 13th June to 20th June 2026</p>
+              <p><strong>Timings:</strong> 3:00 pm to 9:00 pm</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-print" onclick="window.print()">Print Slip</button>
+        <button class="btn-close" id="closeModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Summer Gurmat Camp 2026",
+  "description": "Pixel-perfect, high-performance registration platform for AKJ Dehradun Summer Gurmat Camp 2026. Integrates with MongoDB and Cloudinary.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
