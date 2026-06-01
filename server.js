@@ -245,3 +245,13 @@ app.post('/api/admin/delete/:id', async (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server is running at http://localhost:${PORT}`);
 });
+
+// Self-polling mechanism to keep the Render instance active
+const https = require('https');
+setInterval(() => {
+  https.get('https://kirtanupdate.onrender.com/', (res) => {
+    console.log(`Self-ping status: ${res.statusCode}`);
+  }).on('error', (err) => {
+    console.error(`Self-ping failed: ${err.message}`);
+  });
+}, 3 * 60 * 1000); // 3 minutes (180,000 ms)
